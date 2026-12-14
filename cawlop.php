@@ -43,7 +43,7 @@ class Cawlop extends PaymentModule
 
         $this->name = 'cawlop';
         $this->author = 'Cawl Online Payments';
-        $this->version = '1.0.40';
+        $this->version = '1.0.41';
         $this->tab = 'payments_gateways';
         $this->module_key = '6e8df9df11465c3a7a47c83f8190e242';
         $this->currencies = true;
@@ -153,6 +153,7 @@ class Cawlop extends PaymentModule
 
         switch ($controller) {
             case 'order':
+                Media::addJsDef(['worldlineopModuleName' => $this->name]);
                 $this->context->controller->registerJavascript(
                     'worldineoc-js-sdk',
                     'https://payment.preprod.cawl-solutions.fr/hostedtokenization/js/client/tokenizer.min.js',
@@ -223,6 +224,8 @@ class Cawlop extends PaymentModule
      */
     public function hookDisplayPaymentByBinaries()
     {
+        $this->context->smarty->assign('worldlineopModuleName', $this->name);
+
         return $this->context->smarty->fetch($this->getLocalPath() . '/views/templates/front/hookDisplayPaymentByBinaries.tpl');
     }
 

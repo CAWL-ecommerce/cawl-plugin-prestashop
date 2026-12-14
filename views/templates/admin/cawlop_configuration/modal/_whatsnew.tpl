@@ -14,11 +14,12 @@
 
 <h1>
   {l s='What\'s new in version' mod='cawlop'}
-  1.0.40
+  1.0.41
 </h1>
 <br>
 <ul>
-  <li>{l s='Fixed: Orders stuck in pending state by locking event handling per cart' mod='cawlop'}</li>
+  <li>{l s='Fixed: Restore shop context with shop ID in upgrade scripts' mod='cawlop'}</li>
+  <li>{l s='Fixed: Build checkout payment option module names from the module name' mod='cawlop'}</li>
 </ul>
 <br>
 <hr>
